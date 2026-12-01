@@ -241,9 +241,10 @@ class Parser:
 
     def parse_signature(self):
         start = self.t
-        self.take()  # function name
+        saved = self.i
+        self.parse_qualified_name()
         self.expect(":")
-        self.i -= 1  # parse the complete qualified signature uniformly
+        self.i = saved  # parse the complete qualified signature uniformly
         sig = self.parse_signature_core()
         self.expect(";")
         self.nodes.append({"kind": "function_signature", **sig, "line": start.line})
