@@ -205,12 +205,29 @@ class Parser:
             self.expect(",")
         return params
 
-    def parse_signature_core(self) -> dict:
+    def pipe_starts_mapping_rule(self) -> bool:
+        """Distinguish a mapping delimiter from a union return type.
+
+        A pipe is the mapping delimiter only when the qualified name after it
+        is followed by the mapping arrow. Otherwise it remains a union-type pipe.
+        """
+        if self.t.value != "|":
+            return False
+        j = self.i + 1
+        if j >= len(self.ts) or self.ts[j].kind != "IDENT":
+            return False
+        j += 1
+        while j + 1 < len(self.ts) and self.ts[j].value == "." and self.ts[j + 1].kind == "IDENT":
+            j += 2
+        return j < len(self.ts) and self.ts[j].value == "->"
+
+    def parse_signature_core(self, stop_at_mapping: bool = False) -> dict:
         name = self.parse_qualified_name()
         params = self.parse_parameters(typed=True)
         self.expect("->")
         returns = [self.parse_type()]
-        while self.accept("|"):
+        while self.t.value == "|" and not (stop_at_mapping and self.pipe_starts_mapping_rule()):
+            self.take()
             returns.append(self.parse_type())
         return {"name": name, "parameters": params, "returns": returns}
 
@@ -225,7 +242,7 @@ class Parser:
 
     def parse_mapping(self):
         start = self.t
-        left = self.parse_signature_core()
+        left = self.parse_signature_core(stop_at_mapping=True)
         self.expect("|")
         rule = self.parse_qualified_name()
         self.expect("->")
