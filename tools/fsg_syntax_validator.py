@@ -148,7 +148,15 @@ class Parser:
             elif v == ")":
                 depth -= 1
             elif v == "|" and depth == 0:
-                return True
+                # Mapping separator: | qualified.rule -> target-signature.
+                k = j + 1
+                if k < len(self.ts) and self.ts[k].kind == "IDENT":
+                    k += 1
+                    while (k + 1 < len(self.ts) and self.ts[k].value == "."
+                           and self.ts[k + 1].kind == "IDENT"):
+                        k += 2
+                    if k < len(self.ts) and self.ts[k].value == "->":
+                        return True
             elif v == ";" and depth == 0:
                 return False
             elif self.ts[j].kind == "EOF":
