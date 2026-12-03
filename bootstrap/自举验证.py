@@ -50,7 +50,7 @@ def main():
     result = (
         os.popen("python3 src/simple_vm.py /tmp/自举_test1.fsgb 2>&1").read().strip()
     )
-    if result == "72\n101\n108\n108\n111\42":
+    if result == "72\n101\n108\n108\n111\n42":
         print(f"  {green('✓ 通过')} - Hello*")
     else:
         print(f"  {red('✗ 失败')} - {result}")
