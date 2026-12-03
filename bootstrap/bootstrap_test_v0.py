@@ -152,7 +152,7 @@ def test_compiler_v0():
     print("=" * 50)
 
     compiler_path = os.path.join(
-        os.path.dirname(__file__), "..", "examples", "compiler_v0.fsg"
+        os.path.dirname(__file__), "..", "examples", "legacy", "compiler_v0.fsg"
     )
 
     if not os.path.exists(compiler_path):
@@ -203,7 +203,7 @@ def test_self_compilation():
     # Stage1 自举需要更完整的汇编器
 
     compiler_path = os.path.join(
-        os.path.dirname(__file__), "..", "examples", "compiler_v0.fsg"
+        os.path.dirname(__file__), "..", "examples", "legacy", "compiler_v0.fsg"
     )
 
     if not os.path.exists(compiler_path):
