@@ -1,8 +1,0 @@
-_start:
-    LOADIMM R0, msg
-    PRINTS msg
-    HALT
-
-.SECTION .rodata
-msg:
-.STR "Hello\0"
