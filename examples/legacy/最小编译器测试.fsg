@@ -1,0 +1,18 @@
+; 最小编译器规格的寄存器指令测试。
+.SECTION .text
+.GLOBAL _start
+
+_start:
+    LOADIMM R0, 10
+    LOADIMM R1, 3
+    ADD R2, R0, R1
+    SUB R3, R0, R1
+    MUL R4, R0, R1
+    DIV R5, R0, R1
+    MOD R6, R0, R1
+    PRINT R2
+    PRINT R3
+    PRINT R4
+    PRINT R5
+    PRINT R6
+    HALT

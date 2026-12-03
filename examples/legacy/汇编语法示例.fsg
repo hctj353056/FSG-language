@@ -1,0 +1,17 @@
+; 旧版 VM 汇编子集示例：输出数值、字符串与加法结果。
+.SECTION .text
+.GLOBAL _start
+
+_start:
+    LOADIMM R0, 42
+    PRINT R0
+    LOADIMM R1, 100
+    LOADIMM R2, 200
+    ADD R3, R1, R2
+    PRINT R3
+    PRINTS message
+    HALT
+
+.SECTION .rodata
+message:
+.STR "Hello, FSG!"
