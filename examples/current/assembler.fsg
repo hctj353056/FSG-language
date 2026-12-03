@@ -1,0 +1,6 @@
+// 仅迁移旧文件实际展示的输出与算术，不声称新版已经实现汇编器。
+def 主程序 = {
+    print 42;
+    print 'FSG Assembler v1.0 - Bootstrap Ready!';
+    print 100 + 200;
+}

@@ -1,0 +1,3 @@
+def 主程序 = {
+    print 'Hello 世界!*';
+}

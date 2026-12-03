@@ -1,0 +1,5 @@
+def 主程序 = {
+    print 'Hi';
+    print 'Bootstrap test successful!';
+    print 10 + 20;
+}

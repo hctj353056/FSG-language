@@ -1,0 +1,5 @@
+// 按旧示例的输出意图转换，不再逐个书写 ASCII 码。
+def 主程序 = {
+    print 'Hello';
+    print 42;
+}

@@ -1,0 +1,7 @@
+// 旧完全重复副本合并到这一份新版候选。
+def 主程序 = {
+    print 'FSG Compiler v2.0 Bootstrap';
+    print 'Hello';
+    print 42;
+    print '[Done]';
+}

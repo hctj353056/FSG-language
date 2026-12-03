@@ -1,0 +1,5 @@
+hav 消息.str = 'Hello';
+
+def 主程序 = {
+    print 消息;
+}

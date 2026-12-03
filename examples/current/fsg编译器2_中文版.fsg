@@ -1,0 +1,7 @@
+hav 序列 = 范围(1, 5);
+
+def 主程序 = {
+    print 'FSG v3.0*';
+    print 序列;
+    print 42;
+}
