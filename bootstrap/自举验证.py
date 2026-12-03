@@ -28,10 +28,10 @@ def main():
 
     # 检查文件
     files = {
-        "simple_vm.py": "FSG虚拟机",
-        "fsg编译器1.py": "Python编译器",
-        "fsg编译器2_中文版.fsg": "FSG汇编编译器",
-        "examples/hello.fsg": "测试用例",
+        "src/simple_vm.py": "FSG虚拟机",
+        "src/fsg编译器1.py": "Python编译器",
+        "examples/legacy/fsg编译器2_中文版.fsg": "FSG汇编编译器",
+        "examples/legacy/hello.fsg": "测试用例",
     }
 
     print(blue("步骤0: 检查文件..."))
@@ -45,12 +45,12 @@ def main():
     print()
     print(blue("步骤1: Python编译器测试..."))
     os.system(
-        "python3 src/fsg编译器1.py compile examples/hello.fsg /tmp/自举_test1.fsgb"
+        "python3 src/fsg编译器1.py compile examples/legacy/hello.fsg /tmp/自举_test1.fsgb"
     )
     result = (
         os.popen("python3 src/simple_vm.py /tmp/自举_test1.fsgb 2>&1").read().strip()
     )
-    if result == "72\n101\n108\n108\n111\n42":
+    if result == "72\n101\n108\n108\n111\42":
         print(f"  {green('✓ 通过')} - Hello*")
     else:
         print(f"  {red('✗ 失败')} - {result}")
@@ -58,7 +58,7 @@ def main():
     print()
     print(blue("步骤2: FSG汇编编译器自举..."))
     os.system(
-        "python3 src/fsg编译器1.py compile examples/fsg编译器2_中文版.fsg fsg编译器_自举版.fsgb"
+        "python3 src/fsg编译器1.py compile examples/legacy/fsg编译器2_中文版.fsg fsg编译器_自举版.fsgb"
     )
     result = (
         os.popen("python3 src/simple_vm.py fsg编译器_自举版.fsgb 2>&1").read().strip()

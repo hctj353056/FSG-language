@@ -21,7 +21,7 @@
 #### 文件清单
 - `fsg编译器1.py` - Python版FSG编译器 v2.3 (82行核心代码)
 - `simple_vm.py` - Python虚拟机
-- `examples/hello.fsg` - 测试用例
+- `examples/legacy/hello.fsg` - 测试用例
 - `fsg编译器2.fsg` - FSG汇编版编译器
 - `fsg编译器_v1.fsgb` - 自举编译产物
 - `fsg编译器2_1.fsg` - 自举验证副本

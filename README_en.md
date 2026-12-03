@@ -18,45 +18,42 @@ FSG (FuShangGe Assembly Language) is an experimental bootstrap compiler project 
 
 ```bash
 # Using Python compiler
-python3 fsg编译器1.py examples/hello.fsg
+python3 src/fsg编译器1.py examples/legacy/hello.fsg
 
 # Compile to file
-python3 fsg编译器1.py compile examples/hello.fsg output.fsgb
+python3 src/fsg编译器1.py compile examples/legacy/hello.fsg output.fsgb
 ```
 
 ### Run Compiled Output
 
 ```bash
-python3 simple_vm.py output.fsgb
+python3 src/simple_vm.py output.fsgb
 ```
 
 ### Bootstrap Verification
 
 ```bash
-python3 fsg编译器1.py bootstrap
+python3 src/fsg编译器1.py bootstrap
 
 # Or use verification script
-python3 自举验证.py
+python3 bootstrap/自举验证.py
 ```
 
 ## Project Structure
 
 ```
 FSG-language/
-├── simple_vm.py              # Python Virtual Machine (Stage 0)
-├── fsg编译器1.py             # Python Compiler (Stage 1)
-├── fsg编译器2_中文版.fsg     # FSG Assembly Compiler (Stage 2)
-├── fsg编译器_自举版.fsgb     # Bootstrap Output (Stage 3)
-├── 自举验证.py               # Bootstrap Verification Script
-├── fsg_lexer.py              # Lexer
-├── fsg_ir.py                 # Intermediate Representation
-├── interpreter.py            # Interpreter
+├── src/                      # Core Source Files
+│   ├── simple_vm.py          # Python Virtual Machine (Stage 0)
+│   ├── fsg编译器1.py         # Python Compiler (Stage 1)
+│   ├── fsg_lexer.py          # Lexer
+│   ├── fsg_ir.py             # Intermediate Representation
+│   └── interpreter.py        # Interpreter
+├── bootstrap/                # Bootstrap Scripts and Reports
 ├── examples/                 # Example Programs
-│   ├── hello.fsg             # Hello World
-│   ├── factorial.fsg         # Factorial
-│   ├── fib.fsg               # Fibonacci
-│   └── bubblesort.fsg        # Bubble Sort
-├── 早期符语/                  # Early Experimental Code
+│   ├── legacy/               # 22 Legacy Assembly and Bootstrap Examples
+│   └── current/              # 15 Current Syntax Conversion Candidates
+├── 早期符语/                 # Early Experimental Code
 │   └── 符语.py
 └── docs/                     # Documentation
     ├── FSG中文关键字.md      # Keyword Reference

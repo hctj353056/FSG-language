@@ -24,7 +24,7 @@ def test_assembler_compile():
     print("=" * 50)
 
     asm_path = os.path.join(
-        os.path.dirname(__file__), "..", "examples", "assembler.fsg"
+        os.path.dirname(__file__), "..", "examples", "legacy", "assembler.fsg"
     )
     with open(asm_path, "r", encoding="utf-8") as f:
         source = f.read()
@@ -64,7 +64,7 @@ def test_bootstrap_programs():
 
     test_files = ["bootstrap_test.fsg", "hello.fsg"]
 
-    examples_dir = os.path.join(os.path.dirname(__file__), "..", "examples")
+    examples_dir = os.path.join(os.path.dirname(__file__), "..", "examples", "legacy")
     for fsg_file in test_files:
         full_path = os.path.join(examples_dir, fsg_file)
         try:

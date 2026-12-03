@@ -18,10 +18,10 @@ FSG（蜉熵阁汇编语言）是一个实验性的自举编译器项目，目�
 
 ```bash
 # 使用Python编译器
-python3 src/fsg编译器1.py examples/hello.fsg
+python3 src/fsg编译器1.py examples/legacy/hello.fsg
 
 # 使用内置命令编译到文件
-python3 src/fsg编译器1.py compile examples/hello.fsg output.fsgb
+python3 src/fsg编译器1.py compile examples/legacy/hello.fsg output.fsgb
 ```
 
 ### 运行编译产物
@@ -62,13 +62,10 @@ FSG-language/
 │   ├── bytecode_format.md     # 字节码格式
 │   ├── min_compiler_spec.md   # 最小编译器规格
 │   ├── vm_instruction_set.md  # 虚拟机指令集
-│   └── MEMORY.md              # 内存模型
+│   └── MEMORY.md              # 自举任务记录
 ├── examples/                  # 示例程序
-│   ├── hello.fsg              # Hello World示例
-│   ├── factorial.fsg          # 阶乘计算
-│   ├── fib.fsg                # 斐波那契数列
-│   ├── bubblesort.fsg         # 冒泡排序
-│   └── fsg编译器2_中文版.fsg  # FSG汇编编译器 (Stage 2)
+│   ├── legacy/                # 22 份旧版汇编与自举示例
+│   └── current/               # 15 份当前新版语法转换候选
 └── 早期符语/                  # 早期实验代码
     └── 符语.py
 ```
