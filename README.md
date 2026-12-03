@@ -55,17 +55,17 @@ FSG-language/
 │   ├── bootstrap_verify.py    # 汇编器验证
 │   ├── bootstrap_analysis.md  # 自举分析
 │   └── bootstrap_result.md    # 自举结果
-├── docs/                      # 文档目录
-│   ├── FSG中文关键字.md       # 关键字参考
-│   ├── FSG语言双层词表规范.md
-│   ├── assembler_spec.md      # 汇编规格
+├── docs/                      # 文档目录，入口为 docs/README.md
+│   ├── FSG中文关键字.md       # 旧汇编中文助记符
+│   ├── FSG语言双层词表规范.md # 旧高级层与汇编层映射
+│   ├── assembler_spec.md      # 旧汇编语法
 │   ├── bytecode_format.md     # 字节码格式
 │   ├── min_compiler_spec.md   # 最小编译器规格
 │   ├── vm_instruction_set.md  # 虚拟机指令集
-│   └── MEMORY.md              # 自举任务记录
+│   └── MEMORY.md              # 自举历史记录
 ├── examples/                  # 示例程序
-│   ├── legacy/                # 22 份旧版汇编与自举示例
-│   └── current/               # 15 份当前新版语法转换候选
+│   ├── legacy/                # 24 份旧版示例与规范样板
+│   └── current/               # 22 份当前语法候选与规范样板
 └── 早期符语/                  # 早期实验代码
     └── 符语.py
 ```

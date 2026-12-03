@@ -50,13 +50,14 @@ FSG-language/
 │   ├── fsg_ir.py             # Intermediate Representation
 │   └── interpreter.py        # Interpreter
 ├── bootstrap/                # Bootstrap Scripts and Reports
+├── docs/                     # Documentation, starting with docs/README.md
 ├── examples/                 # Example Programs
-│   ├── legacy/               # 22 Legacy Assembly and Bootstrap Examples
-│   └── current/              # 15 Current Syntax Conversion Candidates
+│   ├── legacy/               # 24 Legacy Examples and Specification Samples
+│   └── current/              # 22 Current Syntax Candidates and Samples
 ├── 早期符语/                 # Early Experimental Code
 │   └── 符语.py
 └── docs/                     # Documentation
-    ├── FSG中文关键字.md      # Keyword Reference
+    ├── FSG中文关键字.md      # Legacy Chinese Mnemonics
     ├── FSG语言双层词表规范.md
     ├── assembler_spec.md     # Assembler Specification
     ├── bytecode_format.md    # Bytecode Format
